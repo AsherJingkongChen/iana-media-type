@@ -51,8 +51,10 @@ try {
               continue;
             }
             for (const record of registry.getElementsByTagName('record')) {
-              yield record.querySelector('file[type=template]')?.textContent ??
-                `${title}/${record.querySelector('name').textContent}`;
+              yield (
+                record.querySelector('file[type=template]')?.textContent ??
+                `${title}/${record.querySelector('name').textContent}`
+              );
             }
           }
         })(),
